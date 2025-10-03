@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobeTales</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <header>
+    <h1>🌍 GlobeTales</h1>
+    <p>Click or search a country to reveal its tale!</p>
+  </header>
+
+  <main>
+    <div class="sidebar">
+      <input type="text" id="searchBar" placeholder="🔍 Search country...">
+      <div class="info-box" id="infoBox">
+        <h2>Welcome to GlobeTales</h2>
+        <p>Click a country or search to see its tale...</p>
+      </div>
+    </div>
+
+    <div id="map"></div>
+  </main>
+
+  <footer>✨ GlobeTales — Explore Stories from Around the World</footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- Load GeoJSON world data -->
+  <script src="https://unpkg.com/leaflet-geoman-free/dist/leaflet-geoman.min.js"></script>
+  <script src="https://unpkg.com/leaflet-ajax/dist/leaflet.ajax.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
