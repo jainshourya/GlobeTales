@@ -1,16 +1,13 @@
 const infoBox = document.getElementById("infoBox");
 const searchBar = document.getElementById("searchBar");
 
-// ⚠️ Replace this with your API Ninjas key
 const API_KEY = "71bIvenK1OcCl3BhgFAZsQ==3yJPdYpjrS3R5dLR";
 
-// Initialize map
 const map = L.map("map").setView([20, 0], 2);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "© OpenStreetMap"
 }).addTo(map);
 
-// Load world GeoJSON
 fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json")
   .then(r => r.json())
   .then(data => {
@@ -28,7 +25,6 @@ fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.g
     }).addTo(map);
   });
 
-// Search bar event
 searchBar.addEventListener("keypress", e => {
   if (e.key !== "Enter") return;
   const query = searchBar.value.trim();
@@ -36,14 +32,12 @@ searchBar.addEventListener("keypress", e => {
   displayCountry(query);
 });
 
-// Handle country click
 async function handleCountry(feature, layer) {
   map.fitBounds(layer.getBounds().pad(0.5));
   const name = feature.properties.name;
   await displayCountry(name);
 }
 
-// Show info for a country
 async function displayCountry(nameOrCode) {
   infoBox.innerHTML = `<p>Loading data for ${nameOrCode}…</p>`;
   try {
@@ -60,7 +54,6 @@ async function displayCountry(nameOrCode) {
       ? Object.values(c.currencies).map(cur => cur.name + ` (${cur.symbol || ""})`).join(", ")
       : "N/A";
 
-    // Fetch random historical fact
     const fact = await getRandomHistoricalFact(c.name.common);
 
     infoBox.innerHTML = `
@@ -80,7 +73,6 @@ async function displayCountry(nameOrCode) {
   }
 }
 
-// Get a random fact from API Ninjas
 async function getRandomHistoricalFact(countryName) {
   try {
     const res = await fetch(
@@ -100,3 +92,4 @@ async function getRandomHistoricalFact(countryName) {
     return null;
   }
 }
+
